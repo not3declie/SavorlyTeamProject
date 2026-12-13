@@ -23,3 +23,8 @@
 .totals span { display: block; font-size: 14px; color: var(--brown); }
 .totals b { display: block; font-size: 26px; color: var(--orange); margin: 6px 0; }
 .totals small { color: var(--brown); }
+.results { margin-top: 30px; text-align: left; }
+.recipe-card { background: var(--beige); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+.recipe-card h3 { font-family: Georgia, serif; font-size: 22px; color: var(--brown); margin: 0 0 6px; }
+.recipe-card p { margin: 6px 0; color: var(--brown); }
+.recipe-card .recipe-info { color: var(--orange); font-weight: bold; }

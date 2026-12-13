@@ -10,6 +10,10 @@ const totals = document.querySelectorAll(".totals b");
 const found = {};
 const myProducts = [];
 
+const results = document.createElement("div");
+results.className = "results";
+message.after(results);
+
 function fillList(names) {
   datalist.innerHTML = "";
   for (const name of names) {
@@ -77,7 +81,63 @@ document.getElementById("addBtn").onclick = function () {
   showList();
 };
 
+function showRecipes(recipes, mine) {
+  const matches = [];
+  recipes.forEach(function (recipe) {
+    const needed = recipe.ingredients.filter(function (ing) { return !ing.optional; });
+    if (needed.length === 0) return;
+    const have = needed.filter(function (ing) {
+      return mine.includes(ing.product.name.toLowerCase());
+    });
+    if (have.length === 0) return;
+    const missing = needed
+      .filter(function (ing) { return !mine.includes(ing.product.name.toLowerCase()); })
+      .map(function (ing) { return ing.product.name; });
+    matches.push({ recipe: recipe, have: have.length, total: needed.length, missing: missing });
+  });
+
+  matches.sort(function (a, b) { return b.have / b.total - a.have / a.total; });
+
+  results.innerHTML = "";
+  if (matches.length === 0) {
+    message.textContent = "Рецептів з цими продуктами не знайдено.";
+    return;
+  }
+  message.textContent = "Знайдено рецептів: " + matches.length;
+
+  matches.forEach(function (m) {
+    const card = document.createElement("div");
+    card.className = "recipe-card";
+
+    const title = document.createElement("h3");
+    title.textContent = m.recipe.name;
+    card.appendChild(title);
+
+    const info = document.createElement("p");
+    info.className = "recipe-info";
+    let infoText = "Є " + m.have + " з " + m.total + " інгредієнтів";
+    if (m.recipe.cookingTime) infoText += " · " + m.recipe.cookingTime + " хв";
+    info.textContent = infoText;
+    card.appendChild(info);
+
+    if (m.missing.length > 0) {
+      const miss = document.createElement("p");
+      miss.textContent = "Бракує: " + m.missing.join(", ");
+      card.appendChild(miss);
+    }
+
+    if (m.recipe.description) {
+      const desc = document.createElement("p");
+      desc.textContent = m.recipe.description;
+      card.appendChild(desc);
+    }
+
+    results.appendChild(card);
+  });
+}
+
 document.getElementById("findBtn").onclick = function () {
+  results.innerHTML = "";
   if (myProducts.length === 0) {
     message.textContent = "Спочатку додай хоча б один продукт.";
     return;
@@ -86,5 +146,4 @@ document.getElementById("findBtn").onclick = function () {
     return { name: item.name, weight: item.weight };
   });
   localStorage.setItem("savorlyProducts", JSON.stringify(saved));
-  message.textContent = "Продукти збережено. Пошук рецептів підключимо наступним кроком.";
-};
+  message.textContent =
