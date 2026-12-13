@@ -10,4 +10,9 @@ public class PageController {
     public String mainPage() {
         return "forward:/mainpage.html";
     }
+
+    @GetMapping("/auth")
+    public String authPage() {
+        return "forward:/auth.html";
+    }
 }
