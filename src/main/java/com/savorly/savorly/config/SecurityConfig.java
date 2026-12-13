@@ -15,6 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -61,6 +63,12 @@ public class SecurityConfig {
                                 "/api/auth/register",
                                 "/api/auth/login"
                         ).permitAll()
+
+                        .requestMatchers(
+                                "/profile",
+                                "/profile.html",
+                                "/api/auth/me"
+                        ).authenticated()
 
                         .anyRequest().authenticated()
                 )
@@ -116,10 +124,22 @@ public class SecurityConfig {
 
                 .exceptionHandling(exceptions -> exceptions
 
-                        .authenticationEntryPoint(
-                                new HttpStatusEntryPoint(
-                                        HttpStatus.UNAUTHORIZED
-                                )
+                        .defaultAuthenticationEntryPointFor(
+                                new LoginUrlAuthenticationEntryPoint("/auth"),
+                                PathPatternRequestMatcher.withDefaults()
+                                        .matcher("/profile")
+                        )
+
+                        .defaultAuthenticationEntryPointFor(
+                                new LoginUrlAuthenticationEntryPoint("/auth"),
+                                PathPatternRequestMatcher.withDefaults()
+                                        .matcher("/profile.html")
+                        )
+
+                        .defaultAuthenticationEntryPointFor(
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                                PathPatternRequestMatcher.withDefaults()
+                                        .matcher("/api/**")
                         )
                 );
 
