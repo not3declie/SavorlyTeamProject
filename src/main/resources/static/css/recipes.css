@@ -12,3 +12,14 @@
 .product-list button:hover { color: var(--orange); }
 .message { margin-top: 20px; color: #975021; }
 .finder h2 { font-size: clamp(34px, 5vw, 56px); }
+.finder-form { align-items: flex-end; }
+#product { flex: 1 1 100%; }
+.weight-box { flex: 1 1 200px; text-align: left; }
+.weight-box label { display: block; font-size: 14px; color: var(--brown); margin: 0 0 6px 8px; }
+.weight-box #weight { width: 100%; box-sizing: border-box; }
+.list-title { font-family: Georgia, serif; font-size: 24px; color: var(--brown); text-align: left; margin: 30px 0 10px; }
+.empty { text-align: left; color: var(--brown); margin: 0 0 20px; }
+.totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: var(--beige); border-radius: 20px; padding: 20px; margin: 20px 0 30px; text-align: left; }
+.totals span { display: block; font-size: 14px; color: var(--brown); }
+.totals b { display: block; font-size: 26px; color: var(--orange); margin: 6px 0; }
+.totals small { color: var(--brown); }

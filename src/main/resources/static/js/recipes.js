@@ -4,6 +4,7 @@ const productInput = document.getElementById("product");
 const weightInput = document.getElementById("weight");
 const datalist = document.getElementById("products");
 const list = document.getElementById("list");
+const empty = document.getElementById("empty");
 const message = document.getElementById("message");
 const myProducts = [];
 
@@ -15,6 +16,7 @@ for (const name of knownProducts) {
 
 function showList() {
   list.innerHTML = "";
+  empty.style.display = myProducts.length === 0 ? "block" : "none";
   myProducts.forEach(function (item, index) {
     const li = document.createElement("li");
     li.textContent = item.name + (item.weight ? " — " + item.weight + " г" : "");
@@ -34,7 +36,7 @@ document.getElementById("addBtn").onclick = function () {
   if (name === "") return;
   myProducts.push({ name: name, weight: weightInput.value });
   productInput.value = "";
-  weightInput.value = "";
+  weightInput.value = "100";
   message.textContent = "";
   showList();
 };

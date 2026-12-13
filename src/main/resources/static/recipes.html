@@ -18,12 +18,23 @@
   <p class="eyebrow">ТВОЇ ПРОДУКТИ</p>
   <h2>Що є<br>в холодильнику<span>?</span></h2>
   <div class="finder-form">
-    <input id="product" list="products" placeholder="Продукт, наприклад: яйця">
+    <input id="product" list="products" placeholder="Введи назву продукту...">
     <datalist id="products"></datalist>
-    <input id="weight" type="number" min="1" placeholder="Вага, г">
-    <button class="primary-button add-button" id="addBtn">Додати</button>
+    <div class="weight-box">
+      <label for="weight">Кількість, г</label>
+      <input id="weight" type="number" min="1" value="100">
+    </div>
+    <button class="primary-button add-button" id="addBtn">+ Додати</button>
   </div>
+  <h3 class="list-title">Твої продукти</h3>
+  <p class="empty" id="empty">Ти ще не додав жодного продукту.</p>
   <ul class="product-list" id="list"></ul>
+  <div class="totals">
+    <div><span>Калорії</span><b>0.0</b><small>ккал</small></div>
+    <div><span>Білки</span><b>0.0</b><small>г</small></div>
+    <div><span>Жири</span><b>0.0</b><small>г</small></div>
+    <div><span>Вуглеводи</span><b>0.0</b><small>г</small></div>
+  </div>
   <button class="primary-button find-button" id="findBtn">Знайти рецепти <span aria-hidden="true">→</span></button>
   <p class="message" id="message"></p>
 </main>
