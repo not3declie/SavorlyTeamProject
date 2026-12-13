@@ -4,27 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Savorly — підбір рецептів</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/recipes.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/recipes.css">
 </head>
 <body>
 <header class="page-top">
   <nav class="navigation">
-    <a class="logo" href="mainpage.html">savorly<span>.</span></a>
-    <div class="nav-links"><a href="mainpage.html">Головна</a><a href="recipes.html">Підбір рецептів</a></div>
+    <a class="logo" href="/">savorly<span>.</span></a>
+    <div class="nav-links"><a href="/">Головна</a><a href="/products">Підбір рецептів</a></div>
   </nav>
 </header>
 <main class="finder section">
   <p class="eyebrow">ТВОЇ ПРОДУКТИ</p>
   <h2>Що є<br>в холодильнику<span>?</span></h2>
   <div class="finder-form">
-    <input id="product" list="products" placeholder="Введи назву продукту...">
-    <datalist id="products"></datalist>
+    <div class="product-picker"><label for="product">Пошук продукту</label><input id="product" placeholder="Наприклад, курка..." autocomplete="off"><label for="products">Обери продукт зі списку</label><select id="products" size="5" aria-label="Продукти" disabled></select><p id="productStatus" role="status">Завантаження продуктів...</p><button type="button" id="retryProducts" hidden>Повторити завантаження</button></div>
     <div class="weight-box">
       <label for="weight">Кількість, г</label>
-      <input id="weight" type="number" min="1" value="100">
+      <input id="weight" type="number" min="0.01" step="0.01" value="100">
     </div>
-    <button class="primary-button add-button" id="addBtn">+ Додати</button>
+    <button class="primary-button add-button" id="addBtn" disabled>+ Додати</button>
   </div>
   <h3 class="list-title">Твої продукти</h3>
   <p class="empty" id="empty">Ти ще не додав жодного продукту.</p>
@@ -35,9 +34,9 @@
     <div><span>Жири</span><b>0.0</b><small>г</small></div>
     <div><span>Вуглеводи</span><b>0.0</b><small>г</small></div>
   </div>
-  <button class="primary-button find-button" id="findBtn">Знайти рецепти <span aria-hidden="true">→</span></button>
-  <p class="message" id="message"></p>
+  <button class="primary-button find-button" id="findBtn" disabled>Знайти рецепти <span aria-hidden="true">→</span></button>
+  <p class="message" id="message" role="status"></p>
 </main>
-<script src="js/recipes.js"></script>
+<script src="/js/recipes.js"></script>
 </body>
 </html>

@@ -28,3 +28,11 @@
 .recipe-card h3 { font-family: Georgia, serif; font-size: 22px; color: var(--brown); margin: 0 0 6px; }
 .recipe-card p { margin: 6px 0; color: var(--brown); }
 .recipe-card .recipe-info { color: var(--orange); font-weight: bold; }
+.product-picker { flex: 1 1 100%; text-align: left; min-width: 0; }
+.product-picker label { display: block; margin: 8px 0; color: var(--brown); }
+.product-picker input, .product-picker select { width: 100%; box-sizing: border-box; }
+.product-picker select { margin-top: 4px; padding: 8px; border: 2px solid var(--beige); border-radius: 16px; background: #fff8ee; color: var(--brown); font: inherit; }
+.product-picker option { padding: 8px; }
+#productStatus { font-size: 14px; color: var(--brown); margin: 8px 0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+@media(max-width: 480px) { .totals { grid-template-columns: repeat(2, 1fr); } }

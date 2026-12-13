@@ -15,4 +15,9 @@ public class PageController {
     public String authPage() {
         return "forward:/auth.html";
     }
+
+    @GetMapping("/products")
+    public String productsPage() {
+        return "forward:/recipes.html";
+    }
 }
