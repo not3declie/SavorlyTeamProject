@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savorly — підбір рецептів</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/recipes.css">
+</head>
+<body>
+<header class="page-top">
+  <nav class="navigation">
+    <a class="logo" href="mainpage.html">savorly<span>.</span></a>
+    <div class="nav-links"><a href="mainpage.html">Головна</a><a href="recipes.html">Підбір рецептів</a></div>
+  </nav>
+</header>
+<main class="finder section">
+  <p class="eyebrow">ТВОЇ ПРОДУКТИ</p>
+  <h2>Що є<br>в холодильнику<span>?</span></h2>
+  <div class="finder-form">
+    <input id="product" list="products" placeholder="Продукт, наприклад: яйця">
+    <datalist id="products"></datalist>
+    <input id="weight" type="number" min="1" placeholder="Вага, г">
+    <button class="primary-button add-button" id="addBtn">Додати</button>
+  </div>
+  <ul class="product-list" id="list"></ul>
+  <button class="primary-button find-button" id="findBtn">Знайти рецепти <span aria-hidden="true">→</span></button>
+  <p class="message" id="message"></p>
+</main>
+<script src="js/recipes.js"></script>
+</body>
+</html>
