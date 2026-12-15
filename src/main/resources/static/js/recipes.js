@@ -81,27 +81,25 @@ addBtn.onclick = () => {
     productInput.value = ''; weightInput.value = '100';
     select.selectedIndex = -1; filterProducts(); renderList();
 };
-findBtn.onclick = async () => {
-    findBtn.disabled = true;
-    results.replaceChildren(); message.textContent = 'Шукаємо рецепти...';
-    const available = new Map([...myProducts].map(([id,item]) => [id,item.weight]));
-    try {
-        const recipes = await getJson('/api/recipes');
-        const matches = recipes.map(recipe => {
-            const needed = recipe.ingredients.filter(i => !i.optional);
-            const missing = needed.map(i => ({name:i.product.name, weight: Math.max(0, Number(i.quantityGrams) - (available.get(String(i.product.id)) || 0))})).filter(i => i.weight > 0);
-            const overlap = needed.some(i => available.has(String(i.product.id)));
-            return {recipe, missing, total:needed.length, have:needed.length-missing.length, overlap};
-        }).filter(m => m.total && m.overlap).sort((a,b) => b.have/b.total-a.have/a.total);
-        message.textContent = matches.length ? `Знайдено рецептів: ${matches.length}` : 'Рецептів з цими продуктами не знайдено.';
-        for (const m of matches) {
-            const card = document.createElement('div'); card.className = 'recipe-card';
-            const title = document.createElement('h3'); title.textContent = m.recipe.name; card.append(title);
-            const info = document.createElement('p'); info.className = 'recipe-info'; info.textContent = `${Math.round(m.have/m.total*100)}% · ${m.have} з ${m.total} інгредієнтів у достатній кількості · ${m.recipe.cookingTime} хв`; card.append(info);
-            const missing = document.createElement('p'); missing.textContent = m.missing.length ? 'Бракує: '+m.missing.map(i=>`${i.name} — ${grams(i.weight)} г`).join(', ') : 'Усі необхідні продукти є!'; card.append(missing);
-            const desc = document.createElement('p'); desc.textContent = m.recipe.description; card.append(desc); results.append(card);
-        }
-    } catch(error) { console.error(error); message.textContent = 'Не вдалося завантажити рецепти: '+error.message; }
-    finally { findBtn.disabled = myProducts.size === 0; }
+findBtn.onclick = () => {
+
+    if (myProducts.size === 0) {
+        message.textContent = 'Спочатку додай продукти.';
+        return;
+    }
+
+    const selectedProducts = [...myProducts].map(
+        ([id, item]) => ({
+            id: id,
+            weight: item.weight
+        })
+    );
+
+    sessionStorage.setItem(
+        'savorlySelectedProducts',
+        JSON.stringify(selectedProducts)
+    );
+
+    window.location.href = '/recipes?from=products';
 };
 loadProducts();
