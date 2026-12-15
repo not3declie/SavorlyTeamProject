@@ -35,6 +35,40 @@ const $=id=>document.getElementById(id);let recipes=[],selectedId=null;
 const numberFormat=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2});
 function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 const chosenIngredients=new Set();let catalogProducts=new Map();
+const availableProducts = new Map();
+
+function importSelectedProducts() {
+
+    const params = new URLSearchParams(location.search);
+
+    if (params.get('from') !== 'products') {
+        return;
+    }
+
+    try {
+        const saved = JSON.parse(
+            sessionStorage.getItem('savorlySelectedProducts') || '[]'
+        );
+
+        for (const product of saved) {
+
+            const id = String(product.id);
+            const weight = Number(product.weight);
+
+            if (catalogProducts.has(id) &&
+                Number.isFinite(weight) &&
+                weight > 0) {
+
+                chosenIngredients.add(id);
+                availableProducts.set(id, weight);
+            }
+        }
+
+        renderIngredientOptions();
+    } catch (error) {
+        console.error(error);
+    }
+}
 const normalize=v=>String(v??'').trim().toLocaleLowerCase('uk');
 const ingredientsOf=r=>Array.isArray(r.ingredients)?r.ingredients:[];
 function populateFilters(){
@@ -68,7 +102,7 @@ for(const id of ['tasteFilter','timeFilter','sortFilter'])$(id).addEventListener
 $('ingredientSearch').addEventListener('input',renderIngredientOptions);
 $('ingredientFilter').addEventListener('change',()=>{const id=$('ingredientFilter').value;if(id)chosenIngredients.add(id);$('ingredientSearch').value='';renderIngredientOptions();renderList();});
 $('resetFilters').addEventListener('click',()=>{for(const id of ['recipeSearch','tasteFilter','timeFilter','ingredientSearch'])$(id).value='';$('sortFilter').value='name';chosenIngredients.clear();renderIngredientOptions();renderList();});$('favoriteBtn').addEventListener('click',()=>{$('favoriteNote').hidden=false;});
-async function loadRecipes(){try{const response=await fetch('/api/recipes',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data))throw new Error('Некоректний формат відповіді');recipes=data.sort((a,b)=>a.name.localeCompare(b.name,'uk'));populateFilters();if(recipes.length){const requested=new URLSearchParams(location.search).get('id');showRecipe(recipes.find(r=>String(r.id)===requested)||recipes[0]);}else $('detailStatus').textContent='У каталозі поки немає рецептів.';renderList();}catch(error){$('listStatus').textContent='Не вдалося завантажити рецепти: '+error.message;$('detailStatus').textContent='Перевір доступність /api/recipes та онови сторінку.';console.error(error);}}
+async function loadRecipes(){try{const response=await fetch('/api/recipes',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();if(!Array.isArray(data))throw new Error('Некоректний формат відповіді');recipes=data.sort((a,b)=>a.name.localeCompare(b.name,'uk'));populateFilters();importSelectedProducts();if(recipes.length){const requested=new URLSearchParams(location.search).get('id');showRecipe(recipes.find(r=>String(r.id)===requested)||recipes[0]);}else $('detailStatus').textContent='У каталозі поки немає рецептів.';renderList();}catch(error){$('listStatus').textContent='Не вдалося завантажити рецепти: '+error.message;$('detailStatus').textContent='Перевір доступність /api/recipes та онови сторінку.';console.error(error);}}
 loadRecipes();
 </script>
 <script src="/js/account.js" defer></script>
