@@ -25,4 +25,9 @@ public class PageController {
     public String profilePage() {
         return "forward:/profile.html";
     }
+
+    @GetMapping("/recipes")
+    public String recpiesPage() {
+        return "forward:/catalog.html";
+    }
 }

@@ -48,7 +48,9 @@ public class SecurityConfig {
                                 "/*.js",
                                 "/error",
                                 "/products",
-                                "/recipes.html"
+                                "/recipes.html",
+                                "/recipes",
+                                "/catalog.html"
                         ).permitAll()
 
                         .requestMatchers(
