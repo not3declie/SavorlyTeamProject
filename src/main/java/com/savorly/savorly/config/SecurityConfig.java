@@ -69,7 +69,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/profile",
                                 "/profile.html",
-                                "/api/auth/me"
+                                "/api/auth/me",
+                                "/api/favorites/**"
                         ).authenticated()
 
                         .anyRequest().authenticated()
