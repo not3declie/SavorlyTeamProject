@@ -26,4 +26,10 @@ public interface RecipeRepository
 
     @EntityGraph(attributePaths = {"ingredients", "ingredients.product"})
     List<Recipe> findByTasteIgnoreCase(String taste);
+
+    @EntityGraph(attributePaths = {
+            "ingredients",
+            "ingredients.product"
+    })
+    List<Recipe> findByIdIn(List<Integer> ids);
 }

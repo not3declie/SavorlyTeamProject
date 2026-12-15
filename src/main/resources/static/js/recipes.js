@@ -82,24 +82,10 @@ addBtn.onclick = () => {
     select.selectedIndex = -1; filterProducts(); renderList();
 };
 findBtn.onclick = () => {
-
-    if (myProducts.size === 0) {
-        message.textContent = 'Спочатку додай продукти.';
-        return;
-    }
-
-    const selectedProducts = [...myProducts].map(
-        ([id, item]) => ({
-            id: id,
-            weight: item.weight
-        })
-    );
-
-    sessionStorage.setItem(
-        'savorlySelectedProducts',
-        JSON.stringify(selectedProducts)
-    );
-
-    window.location.href = '/recipes?from=products';
+    if (!myProducts.size) return;
+    try {
+        sessionStorage.setItem('savorlySelectedProducts', JSON.stringify([...myProducts].map(([id,item]) => ({id, weight:item.weight}))));
+        location.href = '/recipes?from=products';
+    } catch (error) { message.textContent = 'Не вдалося передати продукти. Перевір налаштування браузера.'; }
 };
 loadProducts();
